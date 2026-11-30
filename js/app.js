@@ -745,6 +745,9 @@ class TypePulseApp {
   focusInput() {
     if (this.hiddenInput) {
       this.hiddenInput.focus();
+      // Hide the mobile tap hint once the user interacts
+      const tapHint = document.getElementById("tap-hint");
+      if (tapHint) tapHint.classList.add("hidden");
     }
   }
 
@@ -980,6 +983,10 @@ class TypePulseApp {
 
     if (this.wordsWrapper) {
       this.wordsWrapper.addEventListener("click", () => this.focusInput());
+      // Mobile: tap-to-type brings up virtual keyboard on touch devices
+      this.wordsWrapper.addEventListener("touchstart", () => {
+        this.focusInput();
+      }, { passive: true });
     }
 
     window.addEventListener("keydown", (e) => {
