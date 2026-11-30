@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald" data-font="geist">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypePulse — Modern Typing Speed Test</title>
+  <meta name="description" content="TypePulse is a modern, responsive typing speed test featuring realistic mechanical keyboard audio, customizable color themes, and in-depth performance analytics. Built by Brijesh Chaudhary.">
+  <meta name="author" content="Brijesh Chaudhary">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><path d='M9 16h3l2-5 4 10 2-5h3' fill='none' stroke='%230b1117' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Logo -->
+      <button class="logo-btn" id="header-logo" type="button" aria-label="TypePulse Home">
+        <span class="logo-text">Type<span>Pulse</span></span>
+        <span class="logo-blocks" aria-hidden="true">
+          <span class="logo-block emerald"></span>
+          <span class="logo-block dark"></span>
+        </span>
+      </button>
+
+      <!-- Center Live Thock Counter -->
+      <div class="header-center-info" id="thocks-counter-display">
+        <span id="thock-count">8,477</span> thocks and counting
+      </div>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <!-- Audio Toggle -->
+        <button class="header-btn pill-btn" id="header-sound-btn" type="button" aria-label="Toggle Sound">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="btn-label">Audio</span>
+        </button>
+
+        <!-- Settings Modal Trigger -->
+        <button class="header-btn pill-btn" id="open-settings-btn" type="button" aria-label="Open Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+          <kbd class="key-badge">⌘K</kbd>
+        </button>
+
+        <!-- GitHub Link Button -->
+        <a class="header-btn pill-btn github-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    
+    <!-- Test Mode & Modifiers Toolbar -->
+    <div class="controls-bar" id="controls-toolbar">
+      <!-- Modifiers & Difficulty -->
+      <div class="mode-group">
+        <button class="ctrl-btn" id="toggle-punctuation" type="button"><span class="btn-prefix">@</span> punctuation</button>
+        <button class="ctrl-btn" id="toggle-numbers" type="button"><span class="btn-prefix">#</span> numbers</button>
+        <button class="ctrl-btn diff-opt active" id="diff-easy" data-diff="easy" type="button">easy</button>
+        <button class="ctrl-btn diff-opt" id="diff-hard" data-diff="hard" type="button">hard</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Mode Tabs -->
+      <div class="mode-group">
+        <button class="ctrl-btn mode-tab active" data-mode="time" type="button">
+          <svg class="mode-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>time</span>
+        </button>
+        <button class="ctrl-btn mode-tab" data-mode="words" type="button">
+          <span class="mode-icon-text">Aa</span>
+          <span>words</span>
+        </button>
+        <button class="ctrl-btn mode-tab" data-mode="quote" type="button">
+          <svg class="mode-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+            <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+          </svg>
+          <span>quote</span>
+        </button>
+        <button class="ctrl-btn mode-tab" data-mode="zen" type="button">
+          <svg class="mode-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 9l9-6 9 6M5 14l7-4 7 4"></path>
+          </svg>
+          <span>zen</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Time Sub-options -->
+      <div class="mode-group" id="time-options">
+        <button class="ctrl-btn time-opt" data-time="15" type="button">15</button>
+        <button class="ctrl-btn time-opt active" data-time="30" type="button">30</button>
+        <button class="ctrl-btn time-opt" data-time="60" type="button">60</button>
+        <button class="ctrl-btn time-opt" data-time="120" type="button">120</button>
+      </div>
+
+      <!-- Words Sub-options -->
+      <div class="mode-group" id="word-options" style="display: none;">
+        <button class="ctrl-btn word-opt" data-words="10" type="button">10</button>
+        <button class="ctrl-btn word-opt active" data-words="25" type="button">25</button>
+        <button class="ctrl-btn word-opt" data-words="50" type="button">50</button>
+        <button class="ctrl-btn word-opt" data-words="100" type="button">100</button>
+      </div>
+
+      <!-- Quote Sub-options -->
+      <div class="mode-group" id="quote-options" style="display: none;">
+        <button class="ctrl-btn quote-opt" data-quote="short" type="button">short</button>
+        <button class="ctrl-btn quote-opt active" data-quote="medium" type="button">medium</button>
+        <button class="ctrl-btn quote-opt" data-quote="long" type="button">long</button>
+      </div>
+    </div>
+
+    <!-- Active Test Section -->
+    <section class="test-section" id="test-area">
+      <!-- Live Stats & Timer -->
+      <div class="stats-bar" id="stats-bar">
+        <div class="timer-box" id="live-timer">30</div>
+        <div class="live-metrics">
+          <div>wpm <span class="live-metric-val" id="live-wpm">0</span></div>
+          <div>acc <span class="live-metric-val" id="live-acc">100%</span></div>
+        </div>
+      </div>
+
+      <!-- Words Container Window -->
+      <div class="words-window" id="words-wrapper">
+        <input type="text" class="hidden-input" id="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus />
+        <div class="words-flow" id="words-container">
+          <!-- Single Caret lives inside words-container so it tracks scrolling directly -->
+          <div id="caret" class="floating-caret"></div>
+        </div>
+      </div>
+
+      <!-- Quote Source Attribution -->
+      <div class="quote-author" id="quote-source" style="display: none;"></div>
+
+      <!-- Test Controls / Restart & Hint -->
+      <div class="test-actions">
+        <button class="icon-action-btn" id="restart-test-btn" type="button" aria-label="Restart Test">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+        <div class="shortcut-restart-hint">
+          <kbd>tab</kbd> + <kbd>enter</kbd> <span class="hint-text">restart</span>
+        </div>
+        <button class="zen-finish-btn" id="zen-finish-btn" type="button">Finish Test</button>
+      </div>
+    </section>
+
+    <!-- Virtual Keyboard -->
+    <div class="vk-container" id="virtual-keyboard-container"></div>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-area">
+      <div class="results-header">
+        <div>
+          <h2 style="font-size: 1.5rem; font-weight: 700;">Performance Summary</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Detailed breakdown of speed and accuracy</p>
+        </div>
+        <div class="pb-badge" id="new-pb-badge">★ New Personal Best!</div>
+      </div>
+
+      <!-- Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">wpm</span>
+          <span class="metric-val" id="res-wpm">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">acc</span>
+          <span class="metric-val" id="res-acc">0%</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">raw wpm</span>
+          <span class="metric-val secondary" id="res-raw">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">characters</span>
+          <span class="metric-val secondary" id="res-chars" style="font-size: 1.35rem;">0 / 0 / 0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">consistency</span>
+          <span class="metric-val secondary" id="res-consistency">0%</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">time</span>
+          <span class="metric-val secondary" id="res-time">0s</span>
+        </div>
+      </div>
+
+      <!-- Canvas Chart -->
+      <div class="chart-container">
+        <canvas id="wpm-chart"></canvas>
+      </div>
+
+      <!-- Results Action Buttons -->
+      <div class="results-actions">
+        <button class="res-btn primary" id="res-restart-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Restart Test
+        </button>
+        <button class="res-btn secondary" id="res-next-btn" type="button">
+          Next Test
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="close-btn" id="close-settings-btn" type="button" aria-label="Close Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- SECTION: APPEARANCE -->
+      <div class="settings-section">
+        <h3 class="section-title">Appearance</h3>
+        
+        <!-- Color Mode (System / Light / Dark) -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Mode</span>
+          </div>
+          <div class="segmented-control">
+            <button class="seg-btn" id="mode-system" type="button" aria-label="System Mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </button>
+            <button class="seg-btn" id="mode-light" type="button" aria-label="Light Mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+            <button class="seg-btn active" id="mode-dark" type="button" aria-label="Dark Mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Themes Selector: Emerald by default -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Themes</span>
+          </div>
+          <div class="selector-dropdown-wrap">
+            <select class="settings-select" id="setting-theme-select">
+              <option value="emerald" selected>Emerald (Green)</option>
+              <option value="classic">Classic (Orange)</option>
+              <option value="cyan">Cyan</option>
+              <option value="coral">Coral</option>
+              <option value="violet">Violet</option>
+              <option value="amber">Amber</option>
+              <option value="light">Light</option>
+            </select>
+            <span class="dropdown-chevron">›</span>
+          </div>
+        </div>
+
+        <!-- Font Selector -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Font</span>
+          </div>
+          <div class="selector-dropdown-wrap">
+            <select class="settings-select" id="setting-font-select">
+              <option value="geist">Geist Mono</option>
+              <option value="jetbrains">JetBrains Mono</option>
+              <option value="fira">Fira Code</option>
+              <option value="roboto">Roboto Mono</option>
+              <option value="inter">Inter</option>
+              <option value="courier">Courier Prime</option>
+            </select>
+            <span class="dropdown-chevron">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: KEYBOARD -->
+      <div class="settings-section">
+        <h3 class="section-title">Keyboard</h3>
+
+        <!-- Show Keyboard -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Show keyboard</span>
+            <span class="label-sub">Virtual keyboard below the test</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-keyboard-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Sound -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Sound</span>
+            <span class="label-sub">Mechanical key sounds</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-sound-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Volume Slider -->
+        <div class="settings-row volume-row">
+          <div class="volume-slider-box">
+            <input type="range" class="volume-range" id="setting-volume-slider" min="0" max="100" value="80">
+          </div>
+          <span class="volume-value-text" id="volume-val-display">80%</span>
+        </div>
+      </div>
+
+      <!-- SECTION: GAMEPLAY -->
+      <div class="settings-section">
+        <h3 class="section-title">Gameplay</h3>
+
+        <!-- Live Stats -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Live stats</span>
+            <span class="label-sub">Show WPM and accuracy while typing</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-livestats-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Ghost Mode -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Ghost mode</span>
+            <span class="label-sub">Dim upcoming words for focus</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-ghost-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Faah Mode -->
+        <div class="settings-row">
+          <div class="row-label">
+            <span class="label-primary">Faah mode</span>
+            <span class="label-sub">Sound on wrong keystrokes</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-faah-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Settings Footer Shortcut Hint -->
+      <div class="settings-footer-hint">
+        Press <kbd>⌘ K</kbd> to toggle settings
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p>TypePulse &bull; Built by Brijesh Chaudhary</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/sound-data.js"></script>
+  <script src="js/words-data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

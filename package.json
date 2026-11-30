@@ -1,0 +1,20 @@
+{
+  "name": "typepulse",
+  "version": "1.0.0",
+  "description": "Modern typing speed test built with HTML, CSS, and JavaScript featuring realistic mechanical keyboard sounds and in-depth performance analytics.",
+  "author": "Brijesh Chaudhary",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "typing-test",
+    "speed-test",
+    "mechanical-keyboard",
+    "wpm",
+    "javascript",
+    "html5",
+    "css3"
+  ]
+}
